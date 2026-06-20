@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roberti Advisory | Waldemar Roberti</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root {
+    --dark: #1a2035;
+    --darker: #131929;
+    --accent: #d4e030;
+    --accent2: #4a9fd4;
+    --text: #e8eaf0;
+    --muted: #8892a4;
+    --card: #202840;
+    --border: #2e3a52;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--dark); color: var(--text); line-height: 1.6; }
+
+  /* NAV */
+  nav {
+    position: fixed; top:0; width:100%; z-index:100;
+    background: rgba(19,25,41,0.95); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%; height: 64px;
+  }
+  .nav-logo { font-size: 1rem; font-weight: 700; letter-spacing: 0.08em; color: var(--text); text-transform: uppercase; }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.85rem; letter-spacing: 0.05em; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr; align-items: center;
+    padding: 100px 8% 60px;
+    gap: 4rem;
+    background: linear-gradient(135deg, var(--darker) 0%, #1a2540 60%, #1e2d4a 100%);
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content:''; position:absolute; top:-20%; right:-10%;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(74,159,212,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content:''; position:absolute; bottom:-10%; left:30%;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(212,224,48,0.05) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-text { position: relative; z-index:1; }
+  .hero-eyebrow { font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.2rem; font-weight: 600; }
+  .hero-name { font-size: clamp(2.5rem, 4vw, 3.8rem); font-weight: 700; line-height: 1.1; margin-bottom: 0.3rem; }
+  .hero-title { font-size: clamp(1rem, 1.5vw, 1.2rem); color: var(--accent2); font-weight: 400; margin-bottom: 1.8rem; letter-spacing: 0.02em; }
+  .hero-desc { font-size: 1.05rem; color: var(--muted); line-height: 1.8; max-width: 480px; margin-bottom: 2.5rem; }
+  .hero-desc strong { color: var(--text); font-weight: 600; }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--accent); color: #111; padding: 0.8rem 2rem;
+    border-radius: 4px; text-decoration: none; font-weight: 700;
+    font-size: 0.9rem; letter-spacing: 0.05em; transition: all 0.2s;
+  }
+  .btn-primary:hover { background: #c8d428; transform: translateY(-1px); }
+  .btn-secondary {
+    border: 1px solid var(--border); color: var(--text); padding: 0.8rem 2rem;
+    border-radius: 4px; text-decoration: none; font-weight: 500;
+    font-size: 0.9rem; letter-spacing: 0.05em; transition: all 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--accent2); color: var(--accent2); }
+
+  .hero-photo {
+    position: relative; z-index:1;
+    display: flex; justify-content: center; align-items: center;
+  }
+  .photo-frame {
+    width: 380px; height: 460px;
+    border-radius: 8px; overflow: hidden;
+    border: 2px solid var(--border);
+    position: relative;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.5);
+  }
+  .photo-frame img { width:100%; height:100%; object-fit: cover; object-position: top center; filter: grayscale(15%) contrast(1.05); }
+  .photo-badge {
+    position: absolute; bottom: -20px; left: -20px;
+    background: var(--card); border: 1px solid var(--border);
+    padding: 1rem 1.4rem; border-radius: 8px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  }
+  .photo-badge .num { font-size: 1.8rem; font-weight: 800; color: var(--accent); line-height:1; }
+  .photo-badge .label { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 2px; }
+
+  /* LOGOS strip */
+  .logos-strip {
+    background: var(--darker); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    padding: 1.6rem 8%; display: flex; align-items: center; gap: 2rem; flex-wrap: wrap;
+  }
+  .logos-strip .strip-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--muted); white-space: nowrap; }
+  .logos-strip .companies { display: flex; gap: 2.5rem; align-items: center; flex-wrap: wrap; }
+  .company-tag { font-size: 0.85rem; color: var(--muted); font-weight: 500; letter-spacing: 0.03em; }
+
+  /* SECTION */
+  section { padding: 100px 8%; }
+  .section-label { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.8rem; font-weight: 600; }
+  .section-title { font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 700; line-height: 1.2; margin-bottom: 1.2rem; }
+  .section-sub { font-size: 1rem; color: var(--muted); max-width: 560px; line-height: 1.8; }
+
+  /* SOBRE */
+  .sobre { background: var(--darker); }
+  .sobre-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; margin-top: 4rem; }
+  .sobre-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .sobre-photo { border-radius: 6px; overflow: hidden; border: 1px solid var(--border); }
+  .sobre-photo img { width:100%; height: 220px; object-fit: cover; object-position: top center; filter: grayscale(20%); transition: filter 0.3s; }
+  .sobre-photo:hover img { filter: grayscale(0%); }
+  .sobre-photo.tall { grid-row: span 2; }
+  .sobre-photo.tall img { height: 460px; }
+  .sobre-text p { color: var(--muted); line-height: 1.9; margin-bottom: 1.2rem; font-size: 0.98rem; }
+  .sobre-text p strong { color: var(--text); }
+  .stats-row { display: flex; gap: 2.5rem; margin-top: 2.5rem; flex-wrap: wrap; }
+  .stat { }
+  .stat .n { font-size: 2rem; font-weight: 800; color: var(--accent); line-height: 1; }
+  .stat .l { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-top: 4px; }
+
+  /* SERVIÇOS */
+  .servicos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 4rem; }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 8px;
+    padding: 2.2rem; transition: all 0.3s; position: relative; overflow: hidden;
+  }
+  .card::before {
+    content:''; position:absolute; top:0; left:0; right:0; height:3px;
+    background: var(--accent); transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .card:hover { border-color: var(--accent2); transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.3); }
+  .card:hover::before { transform: scaleX(1); }
+  .card-icon { font-size: 2rem; margin-bottom: 1.2rem; }
+  .card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.8rem; }
+  .card p { font-size: 0.88rem; color: var(--muted); line-height: 1.8; }
+  .card-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.2rem; }
+  .tag { font-size: 0.7rem; background: rgba(74,159,212,0.1); border: 1px solid rgba(74,159,212,0.25); color: var(--accent2); padding: 0.25rem 0.6rem; border-radius: 20px; }
+
+  /* COMO TRABALHO */
+  .como { background: var(--darker); }
+  .como-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 5rem; margin-top: 4rem; align-items: start; }
+  .como-steps { display: flex; flex-direction: column; gap: 0; }
+  .step { display: flex; gap: 1.5rem; padding: 1.8rem 0; border-bottom: 1px solid var(--border); }
+  .step:last-child { border-bottom: none; }
+  .step-num { font-size: 0.7rem; font-weight: 800; color: var(--accent); letter-spacing: 0.1em; min-width: 28px; padding-top: 3px; }
+  .step-content h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .step-content p { font-size: 0.88rem; color: var(--muted); line-height: 1.75; }
+  .como-right { }
+  .como-photo { border-radius: 8px; overflow: hidden; border: 1px solid var(--border); margin-bottom: 2rem; }
+  .como-photo img { width:100%; height: 320px; object-fit: cover; object-position: center 20%; }
+  .como-quote {
+    background: var(--card); border: 1px solid var(--border); border-left: 3px solid var(--accent);
+    padding: 1.5rem 1.8rem; border-radius: 0 8px 8px 0;
+  }
+  .como-quote p { font-size: 0.95rem; color: var(--text); line-height: 1.75; font-style: italic; }
+
+  /* CLIENTES */
+  .clientes-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: end; margin-bottom: 4rem; }
+  .clients-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
+  .client-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 6px;
+    padding: 1.5rem; text-align: center; transition: all 0.2s;
+  }
+  .client-card:hover { border-color: var(--accent2); background: #243050; }
+  .client-card .cname { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.3rem; }
+  .client-card .cseg { font-size: 0.75rem; color: var(--muted); }
+  .client-card .crole { font-size: 0.7rem; color: var(--accent2); margin-top: 0.5rem; text-transform: uppercase; letter-spacing: 0.05em; }
+
+  /* PALESTRAS */
+  .palestras { background: var(--darker); }
+  .palestras-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 3rem; }
+  .palestra-card {
+    border-radius: 8px; overflow: hidden; border: 1px solid var(--border); position: relative;
+  }
+  .palestra-card img { width:100%; height: 240px; object-fit: cover; transition: transform 0.4s; }
+  .palestra-card:hover img { transform: scale(1.03); }
+  .palestra-overlay {
+    position: absolute; bottom:0; left:0; right:0;
+    background: linear-gradient(transparent, rgba(13,20,36,0.95));
+    padding: 1.5rem; pointer-events: none;
+  }
+  .palestra-overlay .event { font-size: 0.7rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.3rem; }
+  .palestra-overlay .title { font-size: 0.9rem; font-weight: 600; }
+
+  /* LIVRO */
+  .livro-bar {
+    background: linear-gradient(135deg, #202840, #1a2540);
+    border: 1px solid var(--border); border-radius: 10px;
+    padding: 2.5rem 3rem; display: flex; align-items: center; gap: 3rem;
+    margin-top: 4rem; flex-wrap: wrap;
+  }
+  .livro-badge {
+    background: var(--accent); color: #111; padding: 0.4rem 1rem;
+    border-radius: 4px; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
+  .livro-text h4 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.4rem; }
+  .livro-text p { font-size: 0.88rem; color: var(--muted); }
+
+  /* CONTATO */
+  .contato { background: var(--darker); }
+  .contato-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; margin-top: 4rem; align-items: center; }
+  .contato-text p { color: var(--muted); line-height: 1.85; margin-bottom: 2rem; font-size: 0.98rem; }
+  .contact-cards { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-item {
+    display: flex; align-items: center; gap: 1rem;
+    background: var(--card); border: 1px solid var(--border); border-radius: 6px;
+    padding: 1.2rem 1.5rem; text-decoration: none; transition: all 0.2s;
+  }
+  .contact-item:hover { border-color: var(--accent); }
+  .contact-item .ci-icon { font-size: 1.3rem; width: 36px; text-align: center; }
+  .contact-item .ci-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+  .contact-item .ci-value { font-size: 0.95rem; color: var(--text); font-weight: 500; }
+  .contato-visual { position: relative; }
+  .contato-photo { border-radius: 8px; overflow: hidden; border: 1px solid var(--border); }
+  .contato-photo img { width:100%; height: 420px; object-fit: cover; object-position: top center; }
+
+  /* FOOTER */
+  footer {
+    background: var(--darker); border-top: 1px solid var(--border);
+    padding: 2rem 8%; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+  }
+  footer .f-logo { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; color: var(--muted); text-transform: uppercase; }
+  footer .f-logo span { color: var(--accent); }
+  footer p { font-size: 0.78rem; color: var(--muted); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding-top: 80px; text-align: center; }
+    .hero-photo { display: none; }
+    .hero-cta { justify-content: center; }
+    .hero-desc { margin: 0 auto 2.5rem; }
+    .sobre-grid, .como-grid, .clientes-intro, .contato-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .servicos-grid { grid-template-columns: 1fr; }
+    .clients-grid { grid-template-columns: repeat(2, 1fr); }
+    .palestras-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .sobre-photos { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Roberti <span>Advisory</span></div>
+  <div class="nav-links">
+    <a href="#sobre">Sobre</a>
+    <a href="#servicos">Serviços</a>
+    <a href="#clientes">Clientes</a>
+    <a href="#palestras">Palestras</a>
+    <a href="#contato">Contato</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-eyebrow">Roberti Advisory</div>
+    <h1 class="hero-name">Waldemar<br>Roberti</h1>
+    <p class="hero-title">Advisor · Estratégia & Tecnologia</p>
+    <p class="hero-desc">
+      Apoio a <strong>diretores, conselheiros e executivos</strong> que querem construir estratégias sólidas, navegar a transformação tecnológica e colocar o plano em execução — com presença real e resultado concreto.
+    </p>
+    <div class="hero-cta">
+      <a href="#contato" class="btn-primary">Conversar sobre um projeto</a>
+      <a href="#servicos" class="btn-secondary">Ver serviços</a>
+    </div>
+  </div>
+  <div class="hero-photo">
+    <div class="photo-frame">
+      <img src="img/hero.jpg" alt="Waldemar Roberti">
+    </div>
+    <div class="photo-badge">
+      <div class="num">15+</div>
+      <div class="label">Anos de experiência</div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGOS STRIP -->
+<div class="logos-strip">
+  <span class="strip-label">Empresas atendidas</span>
+  <div class="companies">
+    <span class="company-tag">Condor S.A.</span>
+    <span class="company-tag">Grupo Lunelli</span>
+    <span class="company-tag">Urbano Alimentos</span>
+    <span class="company-tag">Levmed</span>
+    <span class="company-tag">Raumak</span>
+    <span class="company-tag">Macler</span>
+    <span class="company-tag">Agricopel</span>
+    <span class="company-tag">Eletropoll</span>
+  </div>
+</div>
+
+<!-- SOBRE -->
+<section class="sobre" id="sobre">
+  <div class="section-label">Sobre</div>
+  <h2 class="section-title">Estratégia que sai<br>do papel</h2>
+  <div class="sobre-grid">
+    <div class="sobre-text">
+      <p>Sou advisor e consultor com foco em <strong>estratégia de negócios e tecnologia</strong>. Atuo ao lado de diretores e conselheiros de empresas médias e grandes, ajudando a construir planos estratégicos que fazem sentido — e a colocá-los em execução.</p>
+      <p>Ao longo de mais de 15 anos, trabalhei em posições de liderança em TI e gestão, conduzi planejamentos estratégicos em dezenas de empresas de diferentes portes e segmentos, e hoje atuo como <strong>advisor independente</strong> pela Roberti Advisory.</p>
+      <p>Minha forma de trabalhar é presencial, colaborativa e comprometida com resultado. Não entrego apresentações para ficar na gaveta — estou na sala de reunião, nas discussões difíceis, no acompanhamento da execução.</p>
+      <p>Sou coautor de publicação sobre estratégia e tendências de negócios, e participo como palestrante e painelista em eventos como ExpoGestão e FaberUp FIESC.</p>
+      <div class="stats-row">
+        <div class="stat"><div class="n">50+</div><div class="l">Empresas atendidas</div></div>
+        <div class="stat"><div class="n">15+</div><div class="l">Anos de experiência</div></div>
+        <div class="stat"><div class="n">10+</div><div class="l">Comitês e conselhos</div></div>
+      </div>
+    </div>
+    <div class="sobre-photos">
+      <div class="sobre-photo tall">
+        <img src="img/sobre-1.jpg" alt="Waldemar palestrando">
+      </div>
+      <div class="sobre-photo">
+        <img src="img/sobre-2.jpg" alt="Waldemar Roberti">
+      </div>
+      <div class="sobre-photo">
+        <img src="img/sobre-3.jpg" alt="Waldemar Roberti">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section id="servicos">
+  <div class="section-label">Serviços</div>
+  <h2 class="section-title">Como posso ajudar<br>a sua empresa</h2>
+  <p class="section-sub">Atuo de forma personalizada, com escopo construído junto com cada cliente, focado nas prioridades reais do negócio.</p>
+  <div class="servicos-grid">
+    <div class="card">
+      <div class="card-icon">🧭</div>
+      <h3>Advisory Estratégico</h3>
+      <p>Atuação contínua ao lado da diretoria e comitês estratégicos. Participação em reuniões, mentoria para execução da estratégia, apoio na tomada de decisão e evolução do modelo de gestão.</p>
+      <div class="card-tags">
+        <span class="tag">Retainer mensal</span>
+        <span class="tag">Comitê estratégico</span>
+        <span class="tag">Mentoria executiva</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🗺️</div>
+      <h3>Planejamento Estratégico</h3>
+      <p>Condução do processo completo de planejamento estratégico com a metodologia Strategic Building Blocks (SBB): análise de tendências, audit estratégico, carta visão e plano de execução.</p>
+      <div class="card-tags">
+        <span class="tag">Metodologia SBB</span>
+        <span class="tag">Cenários & Tendências</span>
+        <span class="tag">Execução estratégica</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-icon">⚙️</div>
+      <h3>Advisory em Tecnologia & IA</h3>
+      <p>Apoio a líderes e gestores na compreensão e adoção de tecnologia, projetos de IA e dados como alavancas de resultado — com foco em aplicação prática e impacto no negócio.</p>
+      <div class="card-tags">
+        <span class="tag">Estratégia de TI</span>
+        <span class="tag">IA & Dados</span>
+        <span class="tag">Transformação digital</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-icon">📊</div>
+      <h3>Capacitação em Dados & IA</h3>
+      <p>Programas de capacitação para equipes corporativas — como o Programa Condados — que desenvolvem habilidades práticas para transformar dados e inteligência artificial em resultados de negócio.</p>
+      <div class="card-tags">
+        <span class="tag">In-company</span>
+        <span class="tag">Data Driven</span>
+        <span class="tag">Projetos práticos</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🏛️</div>
+      <h3>Conselhos & Comitês</h3>
+      <p>Participação como membro ou advisor em conselhos consultivos e comitês de estratégia, tecnologia e inovação — com contribuição técnica e visão externa para enriquecer as discussões.</p>
+      <div class="card-tags">
+        <span class="tag">Conselho consultivo</span>
+        <span class="tag">Comitê de TI</span>
+        <span class="tag">Governança</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🎤</div>
+      <h3>Palestras & Workshops</h3>
+      <p>Apresentações e facilitações para eventos corporativos, associações e congressos sobre estratégia, tecnologia, tendências e transformação digital — com abordagem prática e orientada à ação.</p>
+      <div class="card-tags">
+        <span class="tag">Keynote</span>
+        <span class="tag">Workshop</span>
+        <span class="tag">Facilitação</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO TRABALHO -->
+<section class="como" id="como">
+  <div class="section-label">Método</div>
+  <h2 class="section-title">Como trabalho</h2>
+  <div class="como-grid">
+    <div class="como-steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-content">
+          <h4>Entendimento do contexto</h4>
+          <p>Começo entendendo profundamente a empresa, seus desafios, sua cultura e os objetivos reais — não os declarados no papel.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-content">
+          <h4>Construção colaborativa</h4>
+          <p>O trabalho é feito em conjunto com os líderes da empresa. Não existe plano pronto entregue de fora para dentro.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-content">
+          <h4>Foco em execução</h4>
+          <p>Estratégia que não sai do papel não serve. O acompanhamento da execução faz parte do escopo — não é opcional.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-content">
+          <h4>Redução da dependência</h4>
+          <p>A intenção é que o cliente amadureça seus processos e possa continuar sem criar dependência do advisor.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">05</div>
+        <div class="step-content">
+          <h4>Presença real</h4>
+          <p>Atuo presencialmente. As melhores discussões estratégicas acontecem na sala, não em relatórios enviados por e-mail.</p>
+        </div>
+      </div>
+    </div>
+    <div class="como-right">
+      <div class="como-photo">
+        <img src="img/como-trabalho.jpg" alt="Waldemar em workshop">
+      </div>
+      <div class="como-quote">
+        <p>"Tudo o que você fizer em inovação tecnológica tem que estar conectado diretamente a um problema de negócio, que seja claramente percebido como valioso para a organização quando resolvido."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTES -->
+<section id="clientes">
+  <div class="clientes-intro">
+    <div>
+      <div class="section-label">Clientes</div>
+      <h2 class="section-title">Empresas com quem<br>trabalhei</h2>
+    </div>
+    <p class="section-sub">Atuei em diferentes segmentos — indústria, saúde, distribuição, alimentos, tecnologia — sempre com foco em médias e grandes empresas que querem crescer com consistência.</p>
+  </div>
+  <div class="clients-grid">
+    <div class="client-card"><div class="cname">Condor S.A.</div><div class="cseg">Varejo</div><div class="crole">Advisory · Comitê de TI</div></div>
+    <div class="client-card"><div class="cname">Grupo Lunelli</div><div class="cseg">Têxtil</div><div class="crole">Advisory · Estratégia & TI</div></div>
+    <div class="client-card"><div class="cname">Urbano Alimentos</div><div class="cseg">Alimentos</div><div class="crole">Planejamento Estratégico</div></div>
+    <div class="client-card"><div class="cname">Levmed</div><div class="cseg">Saúde Suplementar</div><div class="crole">Planejamento Estratégico</div></div>
+    <div class="client-card"><div class="cname">Raumak Máquinas</div><div class="cseg">Indústria</div><div class="crole">Advisory em IA & Tech</div></div>
+    <div class="client-card"><div class="cname">Macler</div><div class="cseg">Química</div><div class="crole">Advisory Estratégico</div></div>
+    <div class="client-card"><div class="cname">Agricopel</div><div class="cseg">Agronegócio</div><div class="crole">Conselho Consultivo</div></div>
+    <div class="client-card"><div class="cname">Grupo Eletropoll</div><div class="cseg">Energia</div><div class="crole">Advisory em Tecnologia</div></div>
+  </div>
+
+  <!-- LIVRO -->
+  <div class="livro-bar">
+    <div class="livro-badge">Publicação</div>
+    <div class="livro-text">
+      <h4>Coautor — Estratégia e Tendências de Negócios até 2030</h4>
+      <p>Contribuição em livro coletivo com 22 visões de especialistas sobre práticas que ajudam empresas a crescer e ganhar longevidade.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PALESTRAS -->
+<section class="palestras" id="palestras">
+  <div class="section-label">Palestras & Eventos</div>
+  <h2 class="section-title">Presença nos principais<br>eventos de gestão</h2>
+  <p class="section-sub">Participo como palestrante e painelista em congressos e eventos corporativos, falando sobre estratégia, tecnologia, tendências e transformação digital.</p>
+  <div class="palestras-grid">
+    <div class="palestra-card">
+      <img src="img/palestra-expogestao.jpg" alt="ExpoGestão 2026">
+      <div class="palestra-overlay">
+        <div class="event">ExpoGestão 2026</div>
+        <div class="title">Seminário Executivo — Tecnologias Emergentes</div>
+      </div>
+    </div>
+    <div class="palestra-card">
+      <img src="img/palestra-faberup.jpg" alt="FaberUp FIESC">
+      <div class="palestra-overlay">
+        <div class="event">FaberUp FIESC</div>
+        <div class="title">Conexões Estratégicas — IA e Inovação nos Negócios</div>
+      </div>
+    </div>
+    <div class="palestra-card">
+      <img src="img/palestra-amcha.jpg" alt="Painel">
+      <div class="palestra-overlay">
+        <div class="event">AmCham - Fórum de Governança</div>
+        <div class="title">Estratégia e Inovação nos Conselhos de Administração</div>
+      </div>
+    </div>
+    <div class="palestra-card">
+      <img src="img/palestra-evento.jpg" alt="Palestra">
+      <div class="palestra-overlay">
+        <div class="event">Gumz Transforma</div>
+        <div class="title">Estratégia Prospectiva e Futuro dos Negócios</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section class="contato" id="contato">
+  <div class="section-label">Contato</div>
+  <h2 class="section-title">Vamos conversar sobre<br>o seu negócio</h2>
+  <div class="contato-grid">
+    <div>
+      <div class="contato-text">
+        <p>Se você está pensando em estruturar a estratégia da empresa, adotar tecnologia de forma mais inteligente, ou precisa de um advisor para participar do seu comitê ou conselho, entre em contato.</p>
+        <p>A conversa inicial não tem compromisso — é para entender se faz sentido trabalharmos juntos.</p>
+      </div>
+      <div class="contact-cards">
+        <a href="mailto:roberti@robertiadvisory.com.br" class="contact-item">
+          <div class="ci-icon">✉️</div>
+          <div><div class="ci-label">E-mail</div><div class="ci-value">roberti@robertiadvisory.com.br</div></div>
+        </a>
+        <a href="https://wa.me/5547999735378" target="_blank" class="contact-item">
+          <div class="ci-icon">📱</div>
+          <div><div class="ci-label">WhatsApp</div><div class="ci-value">(47) 99973-5378</div></div>
+        </a>
+        <a href="https://www.linkedin.com/in/waldemarroberti/" target="_blank" class="contact-item">
+          <div class="ci-icon">🔗</div>
+          <div><div class="ci-label">LinkedIn</div><div class="ci-value">linkedin.com/in/waldemarroberti</div></div>
+        </a>
+        <div class="contact-item" style="cursor:default;">
+          <div class="ci-icon">📍</div>
+          <div><div class="ci-label">Localização</div><div class="ci-value">Jaraguá do Sul — SC</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="contato-visual">
+      <div class="contato-photo">
+        <img src="img/contato.jpg" alt="Waldemar Roberti">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-logo">Roberti <span>Advisory</span></div>
+  <p>© 2026 Roberti Advisory | CNPJ 64.843.761/0001-98 | Jaraguá do Sul — SC</p>
+</footer>
+
+</body>
+</html>
